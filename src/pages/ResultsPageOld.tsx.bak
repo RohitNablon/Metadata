@@ -1,0 +1,299 @@
+import { Download, Database, Table2, GitBranch, Shield, TrendingUp } from 'lucide-react'
+import { MetadataResult } from '../types'
+
+interface ResultsPageProps {
+  metadata: MetadataResult | null
+}
+
+export default function ResultsPage({ metadata }: ResultsPageProps) {
+  if (!metadata) {
+    return (
+      <div className="text-center py-12">
+        <Database className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">
+          No Results Yet
+        </h2>
+        <p className="text-gray-600 dark:text-gray-300">
+          Run a profiling job to see results here
+        </p>
+      </div>
+    )
+  }
+
+  const summary = metadata.summary
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            Metadata Results
+          </h1>
+          <p className="text-gray-600 dark:text-gray-300 mt-1">
+            Generated at {new Date(metadata.generated_at).toLocaleString()}
+          </p>
+        </div>
+
+        <button
+          onClick={() => {
+            const blob = new Blob([JSON.stringify(metadata, null, 2)], {
+              type: 'application/json',
+            })
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement('a')
+            a.href = url
+            a.download = `metadata_${metadata.database_id}.json`
+            a.click()
+          }}
+          className="btn-primary flex items-center space-x-2"
+        >
+          <Download className="w-4 h-4" />
+          <span>Export JSON</span>
+        </button>
+      </div>
+
+      {/* Summary Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-blue-100 dark:bg-blue-900 rounded-lg">
+              <Table2 className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Tables</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.total_tables}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-green-100 dark:bg-green-900 rounded-lg">
+              <Database className="w-6 h-6 text-green-600 dark:text-green-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Columns</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.total_columns}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-purple-100 dark:bg-purple-900 rounded-lg">
+              <TrendingUp className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Total Rows</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.total_rows.toLocaleString()}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-yellow-100 dark:bg-yellow-900 rounded-lg">
+              <GitBranch className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">Relationships</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.total_relationships}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-red-100 dark:bg-red-900 rounded-lg">
+              <Shield className="w-6 h-6 text-red-600 dark:text-red-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">PII Columns</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.pii_columns}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card">
+          <div className="flex items-center space-x-3">
+            <div className="p-3 bg-indigo-100 dark:bg-indigo-900 rounded-lg">
+              <GitBranch className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
+            </div>
+            <div>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                Discovered
+              </p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">
+                {summary.discovered_relationships}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Tables List */}
+      <div className="card">
+        <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+          Tables ({metadata.tables.length})
+        </h2>
+
+        <div className="space-y-4">
+          {metadata.tables.map((table) => (
+            <div
+              key={table.table_id}
+              className="border border-gray-200 dark:border-gray-700 rounded-lg p-4 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors"
+            >
+              <div className="flex items-center justify-between mb-2">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  {table.schema_name && `${table.schema_name}.`}
+                  {table.table_name}
+                </h3>
+                <div className="flex items-center space-x-4 text-sm text-gray-600 dark:text-gray-400">
+                  <span>{table.columns.length} columns</span>
+                  <span>{table.row_count.toLocaleString()} rows</span>
+                  {table.relationships.length > 0 && (
+                    <span className="flex items-center space-x-1">
+                      <GitBranch className="w-4 h-4" />
+                      <span>{table.relationships.length} relationships</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {table.description?.summary && (
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                  {table.description.summary}
+                </p>
+              )}
+
+              {/* Columns */}
+              <div className="mt-3">
+                <details className="group">
+                  <summary className="cursor-pointer text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                    View Columns ({table.columns.length})
+                  </summary>
+                  <div className="mt-3 space-y-2">
+                    {table.columns.map((column) => (
+                      <div
+                        key={column.column_id}
+                        className="flex items-center justify-between text-sm p-2 bg-gray-50 dark:bg-gray-900 rounded"
+                      >
+                        <div className="flex items-center space-x-2">
+                          <span className="font-mono font-medium text-gray-900 dark:text-white">
+                            {column.name}
+                          </span>
+                          <span className="text-gray-500 dark:text-gray-400">
+                            {column.data_type}
+                          </span>
+                          {column.is_primary_key && (
+                            <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 text-xs rounded">
+                              PK
+                            </span>
+                          )}
+                          {column.is_foreign_key && (
+                            <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs rounded">
+                              FK
+                            </span>
+                          )}
+                          {column.is_pii && (
+                            <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-300 text-xs rounded">
+                              PII
+                            </span>
+                          )}
+                        </div>
+                        {column.profile && (
+                          <div className="text-xs text-gray-500 dark:text-gray-400">
+                            {column.profile.distinct_count} distinct •{' '}
+                            {column.profile.null_percentage.toFixed(1)}% null
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </details>
+              </div>
+
+              {/* Relationships */}
+              {table.relationships.length > 0 && (
+                <div className="mt-3">
+                  <details className="group">
+                    <summary className="cursor-pointer text-sm font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300">
+                      View Relationships ({table.relationships.length})
+                    </summary>
+                    <div className="mt-3 space-y-2">
+                      {table.relationships.map((rel, idx) => (
+                        <div
+                          key={idx}
+                          className="flex items-center justify-between text-sm p-2 bg-gray-50 dark:bg-gray-900 rounded"
+                        >
+                          <div className="flex items-center space-x-2">
+                            <span className="font-mono text-gray-900 dark:text-white">
+                              {rel.from_column}
+                            </span>
+                            <span className="text-gray-500">→</span>
+                            <span className="font-mono text-gray-900 dark:text-white">
+                              {rel.to_table}.{rel.to_column}
+                            </span>
+                            {rel.source === 'query_log' && (
+                              <span className="px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900 text-yellow-700 dark:text-yellow-300 text-xs rounded">
+                                Discovered
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-xs text-gray-500 dark:text-gray-400">
+                            {(rel.confidence * 100).toFixed(0)}% confidence
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Query Patterns */}
+      {metadata.query_patterns && metadata.query_patterns.length > 0 && (
+        <div className="card">
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">
+            Query Patterns ({metadata.query_patterns.length})
+          </h2>
+
+          <div className="space-y-2">
+            {metadata.query_patterns.slice(0, 10).map((pattern, idx) => (
+              <div
+                key={idx}
+                className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg"
+              >
+                <div className="flex items-center space-x-3">
+                  <span className="px-2 py-1 bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300 text-xs font-medium rounded">
+                    {pattern.pattern_type}
+                  </span>
+                  <span className="text-sm text-gray-900 dark:text-white">
+                    {pattern.tables_involved.join(', ')}
+                  </span>
+                </div>
+                <span className="text-sm text-gray-500 dark:text-gray-400">
+                  {pattern.frequency} times
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

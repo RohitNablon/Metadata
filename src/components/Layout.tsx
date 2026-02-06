@@ -21,15 +21,10 @@ export default function Layout({ children }: LayoutProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
-              <Database className="w-8 h-8 text-primary-600" />
-              <div>
-                <h1 className="text-xl font-bold text-gray-900 dark:text-white">
-                  AutoMeta
-                </h1>
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Automatic Metadata Extraction
-                </p>
-              </div>
+              <Database className="w-8 h-8 text-[#00d4ff]" />
+              <h1 className="text-xl font-bold text-white">
+                <span className="text-[#00d4ff]">NABLON</span> AI
+              </h1>
             </div>
 
             <nav className="flex space-x-4">
@@ -41,11 +36,10 @@ export default function Layout({ children }: LayoutProps) {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${
-                      isActive
-                        ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
-                    }`}
+                    className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${isActive
+                      ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      }`}
                   >
                     <Icon className="w-4 h-4" />
                     <span className="text-sm font-medium">{item.label}</span>
@@ -66,8 +60,8 @@ export default function Layout({ children }: LayoutProps) {
       <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="text-center text-sm text-gray-500 dark:text-gray-400">
-            <p>AutoMeta v0.1.0 - Open Source Metadata Extraction</p>
-            <p className="mt-1">Based on research: arXiv:2505.19988</p>
+            <p>NABLON v0.1.0 - Metadata Extraction Platform</p>
+            <p className="mt-1">Powered by Agentic AI</p>
           </div>
         </div>
       </footer>

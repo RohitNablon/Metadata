@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Play, Database, Loader2, AlertCircle, CheckCircle, ChevronDown, ChevronUp, RefreshCw, List, Shield, Search, Layers } from 'lucide-react';
+import { Play, Database, Loader2, AlertCircle, CheckCircle, ChevronDown, ChevronUp, RefreshCw, List, Shield, Search, Layers, Upload } from 'lucide-react';
+import { apiClient } from '../lib/api';
 
 const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
@@ -47,6 +48,23 @@ const ProfilePage: React.FC = () => {
   const [selectedTables, setSelectedTables] = useState<string[]>([]);
   const [showTableSelector, setShowTableSelector] = useState(false);
   const [tableSearch, setTableSearch] = useState('');
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setIsUploading(true);
+    try {
+      const result = await apiClient.uploadDatabaseFile(file);
+      handleInputChange('database', result.path);
+    } catch (err) {
+      console.error('Upload failed:', err);
+      // Optional: set error message to UI
+    } finally {
+      setIsUploading(false);
+    }
+  };
 
   const handleInputChange = (field: string, value: string) => {
     setConfig(prev => ({ ...prev, [field]: value }));
@@ -63,7 +81,7 @@ const ProfilePage: React.FC = () => {
     if (status === 'running' && jobId) {
       intervalId = setInterval(async () => {
         try {
-          const response = await fetch(`http://localhost:8000/api/profile/status/${jobId}`);
+          const response = await fetch(`https://nablon-metadata-engine.azurewebsites.net/api/profile/status/${jobId}`);
           if (!response.ok) return;
 
           const data = await response.json();
@@ -141,7 +159,7 @@ const ProfilePage: React.FC = () => {
     setShowTableSelector(false);
 
     try {
-      const response = await fetch('http://localhost:8000/api/connection/test', {
+      const response = await fetch('https://nablon-metadata-engine.azurewebsites.net/api/connection/test', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(getConnectionPayload())
@@ -171,7 +189,7 @@ const ProfilePage: React.FC = () => {
     setMessage('Initializing...');
 
     try {
-      const response = await fetch('http://localhost:8000/api/profile/start', {
+      const response = await fetch('https://nablon-metadata-engine.azurewebsites.net/api/profile/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -295,17 +313,45 @@ const ProfilePage: React.FC = () => {
                 {/* SQLite-specific fields */}
                 {config.type === 'sqlite' && (
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-300">Database File Path</label>
-                    <input
-                      type="text"
-                      className="input-field font-mono text-sm"
-                      placeholder="C:\path\to\database.sqlite"
-                      value={config.database}
-                      onChange={(e) => handleInputChange('database', e.target.value)}
-                    />
-                    <p className="text-xs text-slate-500">
-                      Absolute path to your SQLite database file
-                    </p>
+                    <label className="text-sm font-medium text-slate-300">Database File</label>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-4">
+                        <label className="flex-1 cursor-pointer">
+                          <div className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-cosmic-700 rounded-lg hover:bg-cosmic-800/50 transition-colors">
+                            {isUploading ? (
+                              <Loader2 className="w-8 h-8 text-slate-400 animate-spin" />
+                            ) : (
+                              <>
+                                <Upload className="w-8 h-8 text-slate-400 mb-2" />
+                                <span className="text-sm text-slate-400">
+                                  Click to upload SQLite file
+                                </span>
+                              </>
+                            )}
+                            <input
+                              type="file"
+                              className="hidden"
+                              accept=".db,.sqlite,.sqlite3"
+                              onChange={handleFileUpload}
+                              disabled={isUploading}
+                            />
+                          </div>
+                        </label>
+                      </div>
+                      <div className="relative">
+                        <input
+                          type="text"
+                          className="input-field pl-10"
+                          placeholder="Database path or filename"
+                          value={config.database}
+                          onChange={(e) => handleInputChange('database', e.target.value)}
+                        />
+                        <Database className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Upload a .db, .sqlite, or .sqlite3 file, or enter the path manually.
+                      </p>
+                    </div>
                   </div>
                 )}
 

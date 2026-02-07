@@ -6,7 +6,7 @@
   body {
     font-family: 'Jost', system-ui, -apple-system, sans-serif;
     @apply text-white antialiased overflow-x-hidden;
-    background: #0d1117;
+    background-color: #0a0b14 !important;
     min-height: 100vh;
   }
 
@@ -24,12 +24,12 @@
   input,
   textarea {
     color: white !important;
-    background: #161b22 !important;
+    background: theme('colors.cosmic.900') !important;
     border-color: rgba(0, 212, 255, 0.3) !important;
   }
 
   select option {
-    background: #161b22 !important;
+    background: theme('colors.cosmic.900') !important;
     color: white !important;
   }
 }
@@ -37,20 +37,20 @@
 @layer components {
   .glass-panel {
     @apply backdrop-blur-xl border shadow-xl rounded-xl;
-    background: #161b22;
-    border-color: rgba(0, 212, 255, 0.3);
+    background-color: #111322 !important;
+    border-color: rgba(0, 212, 255, 0.3) !important;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
   }
 
   .glass-card {
     @apply backdrop-blur-md border rounded-xl transition-all duration-300;
-    background: #161b22;
-    border-color: rgba(0, 212, 255, 0.25);
+    background-color: #111322 !important;
+    border-color: rgba(0, 212, 255, 0.25) !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   }
 
   .glass-card:hover {
-    border-color: rgba(0, 212, 255, 0.5);
+    border-color: rgba(0, 212, 255, 0.5) !important;
     box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
     transform: translateY(-2px);
   }
@@ -69,20 +69,20 @@
 
   .btn-secondary {
     @apply px-4 py-2 text-white border rounded-lg font-semibold transition-all duration-300 active:scale-95;
-    background: #161b22;
+    background-color: #111322 !important;
     border-color: rgba(0, 212, 255, 0.4);
     box-shadow: 0 2px 10px rgba(0, 212, 255, 0.15);
   }
 
   .btn-secondary:hover {
-    background: #1c2128;
+    background-color: #1a1d35 !important;
     border-color: #00d4ff;
     box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
   }
 
   .input-field {
     @apply w-full px-4 py-2 border rounded-lg text-white focus:outline-none transition-all backdrop-blur-sm;
-    background: #161b22 !important;
+    background-color: #111322 !important;
     border-color: rgba(0, 212, 255, 0.3) !important;
     color: white !important;
   }
@@ -105,7 +105,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d1117;
+  background: theme('colors.cosmic.950');
 }
 
 ::-webkit-scrollbar-thumb {

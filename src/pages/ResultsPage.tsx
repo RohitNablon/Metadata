@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie, Legend, LabelList } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, Pie, LabelList } from 'recharts';
 import { AlertCircle, FileText, Share2, ArrowLeft, Database, Shield, Columns, Table as TableIcon, Sparkles, Download, ChevronDown, ChevronRight } from 'lucide-react';
 
 const COLORS = ['#38bdf8', '#818cf8', '#34d399', '#f472b6', '#fbbf24', '#f87171', '#a78bfa', '#2dd4bf'];
@@ -24,7 +24,7 @@ const ResultsPage: React.FC = () => {
       }
 
       try {
-        const response = await fetch(`http://localhost:8000/api/profile/result/${jobId}`);
+        const response = await fetch(`https://nablon-metadata-engine.azurewebsites.net/api/profile/result/${jobId}`);
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
           throw new Error(errorData.detail || "Failed to fetch analysis results.");
@@ -194,7 +194,7 @@ const ResultsPage: React.FC = () => {
                     cursor={{ fill: 'rgba(255,255,255,0.05)' }}
                   />
                   <Bar dataKey="value" radius={[4, 4, 4, 4]} barSize={32} minPointSize={2}>
-                    {columnTypeData.map((entry, index) => (
+                    {columnTypeData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                     <LabelList
@@ -237,7 +237,7 @@ const ResultsPage: React.FC = () => {
                     label={({ name, value }) => `${name}: ${value}`}
                     labelLine={false}
                   >
-                    {piiData.map((entry, index) => (
+                    {piiData.map((_, index) => (
                       <Cell key={`cell-${index}`} fill={COLORS[(index + 3) % COLORS.length]} />
                     ))}
                   </Pie>

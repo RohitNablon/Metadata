@@ -1,0 +1,12 @@
+{
+    "mimeProfiles": {
+        "module": {
+            ".js": "application/javascript",
+            ".mjs": "application/javascript",
+            ".wasm": "application/wasm"
+        }
+    },
+    "globalHeaders": {
+        "X-Content-Type-Options": "nosniff"
+    }
+}

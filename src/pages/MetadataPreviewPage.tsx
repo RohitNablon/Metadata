@@ -80,7 +80,7 @@ const MetadataPreviewPage: React.FC = () => {
             }
 
             try {
-                const response = await fetch(`http://localhost:8000/api/profile/result/${jobId}`);
+                const response = await fetch(`https://nablon-metadata-engine.azurewebsites.net/api/profile/result/${jobId}`);
                 if (!response.ok) throw new Error('Failed to fetch data');
                 const result = await response.json();
                 setData(result);

@@ -15,9 +15,9 @@ export default function Layout({ children }: LayoutProps) {
   ]
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+    <div className="min-h-screen">
       {/* Header */}
-      <header className="bg-white dark:bg-gray-800 shadow-sm border-b border-gray-200 dark:border-gray-700">
+      <header className="bg-cosmic-900/80 backdrop-blur-md shadow-sm border-b border-cosmic-700 sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-3">
@@ -37,8 +37,8 @@ export default function Layout({ children }: LayoutProps) {
                     key={item.path}
                     to={item.path}
                     className={`flex items-center space-x-2 px-3 py-2 rounded-lg transition-colors ${isActive
-                      ? 'bg-primary-100 dark:bg-primary-900 text-primary-700 dark:text-primary-300'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                      ? 'bg-cosmic-800 text-[#00d4ff] border border-cosmic-700'
+                      : 'text-slate-400 hover:text-white hover:bg-cosmic-800/50'
                       }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -57,9 +57,9 @@ export default function Layout({ children }: LayoutProps) {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12">
+      <footer className="bg-cosmic-900 border-t border-cosmic-700 mt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="text-center text-sm text-gray-500 dark:text-gray-400">
+          <div className="text-center text-sm text-slate-500">
             <p>NABLON v0.1.0 - Metadata Extraction Platform</p>
             <p className="mt-1">Powered by Agentic AI</p>
           </div>

@@ -35,7 +35,7 @@ const LLMGenerationPage: React.FC = () => {
 
       setStatus('loading');
       try {
-        const response = await fetch(`http://localhost:8000/api/profile/result/${jobId}`);
+        const response = await fetch(`https://nablon-metadata-engine.azurewebsites.net/api/profile/result/${jobId}`);
         if (!response.ok) throw new Error("Failed to fetch job data");
         const data = await response.json();
 
@@ -137,7 +137,7 @@ const LLMGenerationPage: React.FC = () => {
       // I will log a warning if it's simulation.
 
       // Actually, let's proceed calling the endpoint.
-      const response = await fetch('http://localhost:8000/api/llm/generate', {
+      const response = await fetch('https://nablon-metadata-engine.azurewebsites.net/api/llm/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

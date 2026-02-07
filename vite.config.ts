@@ -14,8 +14,9 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'https://nablon-metadata-engine.azurewebsites.net/',
         changeOrigin: true,
+        secure: false,
       },
     },
   },

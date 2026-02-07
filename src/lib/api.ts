@@ -58,6 +58,18 @@ export const apiClient = {
     return response.data
   },
 
+  // Upload database file
+  async uploadDatabaseFile(file: File): Promise<{ filename: string; path: string }> {
+    const formData = new FormData()
+    formData.append('file', file)
+    const response = await api.post('/upload', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    })
+    return response.data
+  },
+
   // Get recent jobs
   async getRecentJobs(): Promise<ProfilingJob[]> {
     const response = await api.get('/profile/recent')

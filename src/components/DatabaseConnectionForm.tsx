@@ -1,5 +1,7 @@
-import { Database, AlertCircle, CheckCircle, Loader2 } from 'lucide-react'
+import { Database, AlertCircle, CheckCircle, Loader2, Upload } from 'lucide-react'
 import { DatabaseConnection } from '../types'
+import { apiClient } from '../lib/api'
+import { useState } from 'react'
 
 interface Props {
   connection: DatabaseConnection
@@ -18,6 +20,24 @@ export default function DatabaseConnectionForm({
   error,
   success,
 }: Props) {
+  const [isUploading, setIsUploading] = useState(false)
+
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    setIsUploading(true)
+    try {
+      const result = await apiClient.uploadDatabaseFile(file)
+      onChange({ ...connection, database: result.path }) // storing filename/path in database field
+    } catch (err) {
+      console.error('Upload failed:', err)
+      // You might want to handle error state closer to the input or globally
+    } finally {
+      setIsUploading(false)
+    }
+  }
+
   return (
     <div className="card space-y-6">
       <div className="flex items-center space-x-3 pb-4 border-b border-gray-200 dark:border-gray-700">
@@ -141,15 +161,46 @@ export default function DatabaseConnectionForm({
         {connection.database_type === 'sqlite' && (
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Database File Path
+              Database File
             </label>
-            <input
-              type="text"
-              className="input-field"
-              value={connection.database || ''}
-              onChange={(e) => onChange({ ...connection, database: e.target.value })}
-              placeholder="/path/to/database.db"
-            />
+            <div className="space-y-3">
+              <div className="flex items-center space-x-4">
+                <label className="flex-1 cursor-pointer">
+                  <div className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                    {isUploading ? (
+                      <Loader2 className="w-8 h-8 text-gray-400 animate-spin" />
+                    ) : (
+                      <>
+                        <Upload className="w-8 h-8 text-gray-400 mb-2" />
+                        <span className="text-sm text-gray-500 dark:text-gray-400">
+                          Click to upload SQLite file
+                        </span>
+                      </>
+                    )}
+                    <input
+                      type="file"
+                      className="hidden"
+                      accept=".db,.sqlite,.sqlite3"
+                      onChange={handleFileUpload}
+                      disabled={isUploading}
+                    />
+                  </div>
+                </label>
+              </div>
+              <div className="relative">
+                <input
+                  type="text"
+                  className="input-field pl-10"
+                  value={connection.database || ''}
+                  onChange={(e) => onChange({ ...connection, database: e.target.value })}
+                  placeholder="Database path or filename"
+                />
+                <Database className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              </div>
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Upload a .db, .sqlite, or .sqlite3 file, or enter the path manually.
+              </p>
+            </div>
           </div>
         )}
 

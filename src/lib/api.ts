@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { DatabaseConnection, ProfilingOptions, ProfilingJob, MetadataResult } from '../types'
 
-const API_BASE_URL = '/api'
+const API_BASE_URL = 'https://nablon-metadata-engine.azurewebsites.net/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
